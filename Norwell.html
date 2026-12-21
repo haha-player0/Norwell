@@ -17,6 +17,21 @@ aside{background:var(--soft)} dialog,label input,label textarea{background:var(-
 /* Session 22 — responsive high-contrast teaching visuals */
 .np-lesson h2{margin:32px 0 12px}.np-lesson h3{margin:21px 0 10px}.np-lesson p{margin:10px 0;overflow-wrap:anywhere}.np-lesson .np-lab h3{margin:0 0 10px}.np-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.np-visual{padding:16px;min-width:0}.np-visual h3{margin-top:0;overflow-wrap:anywhere}.np-svg{display:block;width:100%;height:auto;max-width:440px;margin:14px auto}.np-venn{max-width:520px}.np-flow{display:grid;gap:5px;margin:14px 0;text-align:center}.np-flow>div{border:1px solid var(--border);border-radius:9px;background:var(--soft);padding:12px}.np-arrow{color:var(--link);font-size:20px;line-height:1}.np-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:240px;margin:12px auto;border:2px solid var(--edge);background:var(--surface)}.np-board span{display:grid;place-items:center;aspect-ratio:1;font-size:clamp(16px,4vw,25px);border:1px solid var(--border);color:var(--text)}.np-board .given{background:var(--raised);font-weight:750}.np-board .bad{background:#b91c1c;color:white}.np-board span:nth-child(4n+2){border-right:2px solid var(--edge)}.np-board span:nth-child(n+5):nth-child(-n+8){border-bottom:2px solid var(--edge)}.np-controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.np-controls button,.np-tabs a,.np-lab button,.np-lab select{min-height:44px}.np-lab input[type=range]{display:block;width:100%;accent-color:var(--link);margin:10px 0}.np-lab select{display:block;width:100%;font:inherit;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px}.np-bar{margin:13px 0}.np-bar>div{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums;flex-wrap:wrap}.np-bar>span{display:block;height:12px;border-radius:4px;margin-top:4px}.np-ok{color:var(--active)}.np-error{color:var(--error)}.np-clause{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border:1px solid var(--border);padding:12px;border-radius:9px;margin:8px 0}.np-literal{padding:6px 8px;color:white;border-radius:5px;font-weight:600}.np-literal.yes{background:#15803d}.np-literal.no{background:#b91c1c}.np-lesson fieldset{border:1px solid var(--border);border-radius:8px;margin:16px 0;padding:10px;min-width:0}.np-lesson legend{font-weight:600;padding:0 5px}.np-option{display:flex;gap:9px;align-items:center;min-height:44px;padding:6px}.np-option input{accent-color:var(--link);width:18px;height:18px;flex:none}.np-lesson .scroll{max-width:100%;overflow-x:auto}.np-lesson pre{max-width:100%;overflow:auto}.np-lesson .np-lab{min-width:0}.np-lesson .np-tabs{flex-wrap:wrap}.np-lab output{font-weight:700;color:var(--link)}
 @media(max-width:470px){.np-two{gap:8px}.np-visual{padding:10px}.np-flow>div{padding:9px;font-size:14px}.np-lesson .np-controls button{flex:1 1 auto}.np-lesson .np-visual p{font-size:14px}.np-lesson .np-board span{font-size:17px}.np-lab .np-clause{padding:8px;gap:5px}.np-literal{font-size:13px;padding:5px}.np-lesson .np-lab{padding:12px}}
+
+.approx .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.approx h1,.approx p,.approx summary{overflow-wrap:anywhere}
+.approx summary{cursor:pointer;font-weight:600}
+.approx .panel{margin:16px 0}
+.approx svg{width:100%;max-width:440px}
+.approx input[type=range]{display:block;width:100%;accent-color:var(--active)}
+.sum-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--border)}
+.sum-row strong{min-width:92px}
+.sum-row b,.sum-row del{display:inline-block;padding:4px 8px;margin:2px 0;border-radius:6px;background:var(--soft)}
+.sum-row:last-of-type b,.sum-row:nth-of-type(4) b{background:#bde9da;color:#103e31}
+.sum-row del{background:#ffddd4;color:#802910}
+.sum-row del.over{background:#dedede;color:#373737}
+.sum-bar{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center}
+.sum-bar meter{width:100%;min-width:0;height:26px}
 </style><body><aside><a href="#" class="brand"><span class="logo">▤</span> Norwell</a><nav id="nav"></nav><small class="foot">Personal study space</small></aside><main><header id="crumb"></header><article id="page"></article></main><dialog id="editor"><form><h2>Tambah topik</h2><label>Judul topik<input name="title" maxlength="100" required></label><label>Catatan<textarea name="body" rows="8" required></textarea></label><small>Catatan pribadi tersimpan di browser perangkat ini.</small><p id="error" role="alert"></p><div class="actions"><button type="button" onclick="editor.close()">Batal</button><button class="primary">Simpan</button></div></form></dialog><script>const lessons={
 BFS:{name:'Breadth-First Search',nodes:['A','B','C','D','E','F','G'],edges:['A B','A C','B D','B E','C F','C G'],pos:[[231,30],[145,110],[317,110],[80,190],[182,190],[277,190],[379,190]],intro:'BFS menjelajah per lapisan. Mulai dari A, masukkan semua tetangga yang baru ditemukan ke belakang queue. Ambil vertex paling depan untuk diproses berikutnya.',source:'Diagram A–G digambar ulang mengikuti tiga lapisan pada screenshot dan urutan penemuan di sesi belajar. Notasi jarak dan parent mengikuti slide 6–14.',detail:'Vertex adalah titik, sedangkan edge menghubungkan dua titik. Pada graph tanpa bobot, jarak dihitung dari banyaknya edge. A punya jarak 0, vertex yang belum ditemukan punya jarak ∞. Saat langkah 0, queue sudah berisi A dan belum ada vertex yang di-dequeue.',why:'Kenapa u.d bisa 1 dua kali? Saat u = B, B.d sudah 1 sejak A menemukannya. Saat u = C, C.d juga 1 karena C ada di lapisan yang sama. Baru saat u = D, u.d terbaca 2. Nilai d melekat pada vertex. Saat v pertama ditemukan, langsung tetapkan v.d = u.d + 1 dan parent π[v] = u, lalu enqueue v.',more:'Contoh slide 8–14 memakai source s. Untuk mencari jalur ke y, ikuti parent y → x → w → s, lalu balik menjadi s → w → x → y. FIFO memastikan semua calon jalur yang lebih pendek sudah diperiksa dulu. Vertex yang tak terjangkau tetap bernilai ∞.'},
 DFS:{name:'Depth-First Search',nodes:['u','v','w','x','y','z'],edges:['u v','u x','v y','y x','x v','w y','w z'],pos:[[64,48],[208,48],[350,48],[64,175],[208,175],[350,175]],intro:'DFS mengikuti satu cabang sampai mentok, lalu kembali ke pemanggilnya. Stack menyimpan vertex yang sedang menunggu pemeriksaan tetangganya selesai.',source:'Urutan vertex, edge, serta waktu d/f mengikuti chat dan slide 16–22. Tata letak diagram dibuat ulang.',detail:'Jam global mulai di 0. Tambah satu saat masuk ke sebuah vertex (discovery, d), dan tambah satu lagi saat keluar (finish, f). Membaca edge ke vertex yang sudah ditemukan tidak menambah waktu. Stack ditulis dari dasar ke puncak.',why:'Di waktu 4, stack berisi u, v, y, x. Edge x → v kembali ke leluhur yang masih aktif. DFS melewati edge itu dan menyelesaikan x pada waktu 5. Setelah pohon u selesai di waktu 8, loop luar mulai lagi dari w.',more:'Tree edge menemukan vertex baru. Back edge x → v mengungkap siklus v → y → x → v. Forward edge u → x menuju keturunan yang sudah selesai. Cross edge w → y menuju pohon yang sudah selesai. Interval keturunan berada di dalam interval leluhur, misalnya [4,5] milik x berada dalam [2,7] milik v. Interval dua pohon terpisah tidak beririsan.'},
@@ -154,6 +169,116 @@ function setupSchedule(){
  job.onchange=update;slider.oninput=()=>{durations[job.value]=Number(slider.value);update()};
  document.querySelector('#restoreSchedule').onclick=()=>{Object.assign(durations,houseDays);job.value='Pipes';update()};update();
 }
+</script><script>// Sessions 24–25. Work with small positive integer instances only.
+function sumSteps(values, target, epsilon) {
+  const steps = []
+  let list = [0]
+  const delta = epsilon / (2 * values.length)
+  for (const x of values) {
+    const shifted = list.map(y => y + x)
+    const merged = [...new Set([...list, ...shifted])].sort((a,b) => a-b)
+    const kept = [], removed = []
+    for (const y of merged) {
+      const last = kept.at(-1)
+      if (y > target) removed.push({y, over:true})
+      else if (last === undefined || y > last * (1 + delta)) kept.push(y)
+      else removed.push({y, last})
+    }
+    steps.push({x,list,shifted,merged,kept,removed,delta})
+    list = kept
+  }
+  return steps
+}
+
+const approxTabs = {Subset:'Subset Sum', Analysis:'Error & ratio', Scaling:'Knapsack', Graph:'Vertex Cover & TSP', Practice:'Practice'}
+function sumDiagram(step, epsilon, small) {
+  const input = small ? [1,4,5] : [104,102,201,101]
+  const target = small ? 10 : 308
+  const steps = sumSteps(input,target,epsilon)
+  const {x,list,shifted,merged,kept,removed,delta} = steps[step]
+  const chips = (a,mark=false) => a.map(y=>{
+    const cut = mark && removed.find(r=>r.y===y)
+    return cut ? `<del class="${cut.over?'over':''}">${y}</del>` : `<b>${y}</b>`
+  }).join(' ')
+  const row = (name,data,mark) => `<div class="sum-row"><strong>${name}</strong><div>${chips(data,mark)}</div></div>`
+  const result = steps.at(-1).kept.at(-1)
+  const opt = sumSteps(input,target,0).at(-1).kept.at(-1)
+  return `<div class="panel">
+    <span class="eyebrow">STEP ${step+1} / ${input.length} · x = ${x} · t = ${target}</span>
+    <p>S = ⟨${input.join(', ')}⟩</p>
+    ${row('Skip · L'+String.fromCharCode(8320+step),list)}
+    ${row('Take · +'+x,shifted)}
+    ${row('Merge',merged,true)}
+    ${row('Keep · L'+String.fromCharCode(8321+step),kept)}
+    <p>${removed.map(r=>r.over ? `${r.y} &gt; ${target}, melewati target.` : `${r.y} ≤ ${r.last} × ${+(1+delta).toFixed(5)} = ${+(r.last*(1+delta)).toFixed(5)}, jadi cukup simpan ${r.last}.`).join('<br>') || 'Semua jumlah unik masih lolos.'}</p>
+    <div class="actions"><button id="sumPrev" ${step===0?'disabled':''}>← Back</button><button class="primary" id="sumNext" ${step===input.length-1?'disabled':''}>Next →</button></div>
+    </div><h3>Final result · ${input.length} steps</h3>
+    ${[['OPT',opt],['ALG',result]].map(([k,v])=>`<div class="sum-bar">${k} <meter min="0" max="${target}" value="${v}"></meter> ${v}</div>`).join('')}
+    <p>ALG mencapai <b>${(100*result/opt).toFixed(2)}%</b> dari optimum. Rasio OPT / ALG = ${(opt/result).toFixed(4)}.</p>`
+}
+
+function renderApprox(tab) {
+  if (!Object.hasOwn(approxTabs,tab)) tab='Subset'
+  const pages = {
+    Subset:`<h2>Subset Sum · optimization</h2>
+    <p>Cari jumlah terbesar yang tidak melebihi target t. Tiap angka boleh dipakai paling banyak sekali. Versi keputusan hanya bertanya apakah jumlah tepat t bisa dibuat. Di sini, kalau t tidak tercapai, kita tetap mencari hasil terbaik di bawahnya.</p>
+    <p><b>Exact</b> menyimpan semua jumlah unik yang masih mungkin. Mulai dari L₀ = {0} karena belum mengambil apa pun. Setiap angka x memberi dua pilihan. Lewati x dan pertahankan L lama, atau ambil x dengan menambahkan x ke setiap jumlah lama. Gabungkan, urutkan, hapus duplikat dan buang hasil di atas t. Semua angka positif, jadi jumlah yang terlalu besar tak akan turun lagi.</p>
+    <div class="panel"><b>Contoh · S = ⟨1, 4, 5⟩, t = 10</b><p>Setelah 1 → {0, 1}<br>Setelah 4 → {0, 1, 4, 5}<br>Setelah 5 → {0, 1, 4, 5, 6, 9, 10}</p>Angka 5 muncul dari 1 + 4 dan dari 5 sendiri. Cukup simpan satu. Nilai terbesar adalah 10.</div>
+    <h2>Approximation · trimming</h2><p>Algoritma aproksimasi memberi solusi layak dengan batas kualitas yang bisa dibuktikan. Untuk memperpendek daftar, satu nilai kecil mewakili nilai lebih besar yang cukup dekat. Nilai kecil masih menyisakan ruang untuk angka berikutnya.</p>
+    <p>Hitung δ = ε / (2n). Simpan angka pertama. Untuk setiap y berikutnya, simpan hanya jika <b>y &gt; last × (1 + δ)</b>. Bandingkan dengan angka terakhir yang <em>disimpan</em>. Pada ε = 0.4 dan n = 4, batas setelah 102 adalah 107.1, jadi 104 dicoret.</p>
+    <div class="tabs"><button id="sumSmall">Exact · t = 10</button><button id="sumLarge">Approx · t = 308</button></div>
+    <label for="sumE">Error budget · ε = <b id="sumLabel">0.4</b></label>
+    <input id="sumE" type="range" min="0" max="0.8" step="0.1" value="0.4">
+    <div id="sumView" aria-live="polite"></div>
+    <p>Geser ε ke 0 untuk melihat semua jumlah. Di contoh 308, jalur 104 + 102 + 101 = 307 hilang saat 206 diwakili 201 pada langkah ketiga. Jalur 201 + 101 menghasilkan 302. Coba bandingkan kedua daftar.</p>`,
+    Analysis:`<h2>How much do we lose?</h2><p>OPT adalah nilai terbaik yang mungkin. ALG adalah hasil algoritma. Rasio mendekati 1 berarti hasilnya mendekati optimum. Untuk nilai positif, bagi angka yang lebih besar dengan yang lebih kecil.</p>
+    <div class="panel"><b>Maximize · Subset Sum</b><p>OPT / ALG = 307 / 302 ≈ 1.0166.<br>Persentase tercapai = 302 / 307 ≈ 98.37%.</p><b>Minimize · Vertex Cover</b><p>ALG / OPT = 9 / 5 = 1.8.</p></div>
+    <h2>Why the guarantee holds</h2><p>Setiap y yang dicoret punya wakil z dengan z ≤ y ≤ (1 + δ)z. Menambah x ≥ 0 ke keduanya tidak memperbesar faktor ini. Setelah i langkah, jumlah asli y punya wakil minimal y / (1 + δ)ⁱ. Karena wakilnya lebih kecil, ia tetap muat.</p>
+    <p>Setelah n langkah, ALG ≥ OPT / (1 + δ)ⁿ ≥ (1 − ε)OPT. Alasannya, (1 + ε/(2n))ⁿ ≤ exp(ε/2) dan exp(−ε/2) ≥ 1 − ε/2 ≥ 1 − ε.</p>
+    <p>Untuk ε = 0.4, jaminannya minimal 60% dari 307, yaitu 184.2 atau setidaknya 185 untuk hasil bulat. Rasio paling besar 1 / 0.6 ≈ 1.667. Hasil 302 jauh melampaui batas bawah itu.</p>
+    <h2>Time & space</h2><p>Exact bisa menyimpan 2ⁿ jumlah berbeda, misalnya untuk pangkat dua dengan target besar. Merge dua daftar terurut secara linear memberi waktu dan ruang terburuk Θ(2ⁿ).</p>
+    <p>Setelah trim, nilai positif berikutnya tumbuh lebih dari faktor 1 + δ. Dari 1 sampai t ≥ 2, ada O(n ln t / ε) nilai. Dengan merge linear selama n putaran, waktu O(n² ln t / ε), ruang O(n ln t / ε) jika hanya menyimpan putaran aktif. Simulator kecil ini mengurutkan ulang dan menyimpan riwayat untuk tombol Back.</p>`,
+    Scaling:`<h2>PTAS vs FPTAS</h2><p>PTAS berjalan dalam waktu polinomial terhadap ukuran input untuk setiap ε tetap. Contohnya n<sup>1/ε</sup>. FPTAS juga polinomial terhadap 1/ε, misalnya n²/ε. Kalau ε turun dari 0.2 ke 0.1, pangkat pada contoh pertama naik dari 5 ke 10, sedangkan waktu pada contoh kedua hanya dua kali lipat.</p>
+    <h2>0/1 Knapsack · value scaling</h2><p>Pilih barang agar nilai total maksimum tanpa melewati kapasitas. Buang barang yang sendirian sudah terlalu berat. Untuk nilai positif, hitung K = ε × vₘₐₓ / n, lalu bulatkan setiap vᵢ / K ke bawah. Berat tetap sama.</p>
+    <div class="panel"><b>W = 50 · ε = 0.5 · K = 0.5 × 120 / 3 = 20</b><p>Item 1 · berat 10 · nilai 60 → 3<br>Item 2 · berat 20 · nilai 100 → 5<br>Item 3 · berat 30 · nilai 120 → 6</p><p>DP menyimpan berat minimum untuk tiap total nilai skala. Batas total turun dari 280 ke 14. Pasangan 1+2 bernilai 8, 1+3 bernilai 9, 2+3 bernilai 11. Ketiganya sekaligus terlalu berat.</p><b>Ambil 2 dan 3 → berat 50, nilai asli 220.</b></div>
+    <p>Pembulatan kehilangan kurang dari K per barang. Total kehilangan kurang dari nK = εvₘₐₓ ≤ εOPT. Di sini rasio aktual 220/220 = 1, sementara batas terburuknya 2.</p>`,
+    Graph:`<h2>Vertex Cover · 2-approximation</h2><p>Pilih sesedikit mungkin simpul agar setiap sisi punya minimal satu ujung terpilih. Ambil satu sisi yang belum tertutup, pilih kedua ujungnya, lalu hapus semua sisi yang menyentuh keduanya. Ulangi sampai habis.</p>
+    <svg viewBox="0 0 320 84" role="img" aria-label="Path A B C D E, chosen edges AB and CD"><path d="M24 32H296" stroke="currentColor" stroke-width="2"/><path d="M24 32H92M160 32H228" stroke="#1aa88c" stroke-width="7"/>${[...'ABCDE'].map((v,i)=>`<circle cx="${24+68*i}" cy="32" r="17" fill="${i<4?'#95e4cc':'#ddd'}"/><text x="${24+68*i}" y="38" text-anchor="middle" fill="#112b2b">${v}</text>`).join('')}</svg>
+    <p>Pilih AB, maka AB dan BC tertutup. Pilih CD, maka CD dan DE tertutup. Hasilnya 4 simpul. B dan D saja sudah cukup, jadi rasionya 4/2 = 2. Sisi yang dipilih tidak berbagi ujung. OPT perlu minimal satu simpul per sisi itu, sedangkan algoritma mengambil dua.</p>
+    <h2>Metric TSP · twice around the tree</h2><p>Cari tur termurah yang mengunjungi setiap kota sekali lalu kembali. Pada graf lengkap simetris dengan ketaksamaan segitiga, buat minimum spanning tree (MST), telusuri tiap sisi pergi-pulang, lalu lewati kota yang sudah dikunjungi.</p>
+    <div class="panel">Empat sudut persegi berurutan, sisi 1.<p>MST · A–B–C–D = 3<br>Walk · A–B–C–D–C–B–A = 6<br>Shortcut · A–B–C–D–A = 4</p></div>
+    <p>Menghapus satu sisi tur optimal menghasilkan pohon, sehingga MST ≤ OPT. Perjalanan ganda berbiaya 2 × MST. Shortcut tidak menambah biaya karena jarak langsung ≤ jarak memutar. Jadi biaya akhir ≤ 2 × OPT. Tanpa syarat metrik, langkah terakhir ini tidak terjamin.</p>`,
+    Practice:`<h2>Check your understanding</h2>${[
+      ['Jika last = 100, δ = 0.05 dan y = 105, simpan?','Tidak. Syaratnya harus lebih besar dari 105. Jika angka berikutnya 106, simpan karena last masih 100.'],
+      ['Nilai 30, 45, 75 dan ε = 0.3. Berapa K dan jaminannya?','K = 0.3 × 75 / 3 = 7.5. Nilai skala 4, 6, 10. Total 150 turun menjadi 20. ALG ≥ 0.7 OPT, rasio ≤ 1/0.7 ≈ 1.429.'],
+      ['Mengapa greedy Set Cover bisa meleset? U = {1,…,6}, A = {1,2,3}, B = {4,5,6}, C = {1,2,4,5}.','Greedy mengambil C karena mencakup empat elemen. Tersisa 3 dan 6, sehingga A dan B tetap diperlukan. OPT cukup A dan B. Rasio 3/2 = 1.5 masih di bawah H₄ ≈ 2.083.'],
+      ['Apakah semua heuristik punya jaminan rasio?','Tidak. Nearest neighbor memilih kota terdekat tanpa jaminan faktor konstan untuk metric TSP secara umum. Greedy Set Cover punya bukti batas harmonik. Hasil bagus pada satu input belum membuktikan batas terburuk.']
+    ].map(([q,a])=>`<details class="panel"><summary>${q}</summary><p>${a}</p></details>`).join('')}`
+  }
+  const menu = Object.entries(approxTabs).map(([key,label])=>`<a class="btn ${tab===key?'sel':''}" href="#ADA/approximation/${key}">${label}</a>`).join('')
+  page.innerHTML = `<div class="lesson approx"><span class="eyebrow">ADA · SESSIONS 24–25</span><h1>Approximation Algorithms</h1><div class="tabs">${menu}</div>${pages[tab]}<p class="muted">BINUS · Session 25 — Subset-Sum & Analysis · Session 24 — Vertex Cover & TSP</p></div>`
+  if (tab!=='Subset') return
+  const el = id => document.getElementById('sum'+id)
+  let step=0, small=false
+  const draw = () => {
+    const epsilon = Number(el('E').value)
+    el('Label').textContent=epsilon
+    el('View').innerHTML=sumDiagram(step,epsilon,small)
+    el('Prev').onclick=()=>{if(step>0){step--;draw()}}
+    el('Next').onclick=()=>{if(step<(small?2:3)){step++;draw()}}
+  }
+  const reset = exact => {
+    small=exact
+    step=0
+    el('E').value=exact?'0':'0.4'
+    el('E').disabled=exact
+    draw()
+  }
+  el('Small').onclick=()=>reset(true)
+  el('Large').onclick=()=>reset(false)
+  el('E').oninput=draw
+  reset(false)
+}
 </script><script>const courses={AI:['Artificial Intelligence'],ADA:['Algorithm Design dan Analysis'],Comphys:['Computer Physics'],CompTech:['Computational Techniques']};
 const shapes={AI:'<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/><rect x="9" y="9" width="6" height="6" rx="1"/>',ADA:'<path d="m6 7 11-2M6 8l6 10m5-12-4 12"/><circle cx="5" cy="7" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="12" cy="19" r="3"/>',Comphys:'<ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-45 12 12)"/><circle cx="12" cy="12" r="1"/>',CompTech:'<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16"/>',home:'<path d="m2 11 10-8 10 8M5 10v11h5v-7h4v7h5V10"/>',book:'<path d="M2 5q6-2 10 2 4-4 10-2v14q-6-2-10 1-4-3-10-1ZM12 7v13"/>'};
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">'+shapes[k]+'</svg>';
@@ -172,16 +297,17 @@ function graph(k,f,cover=false){
 }
 function navigate(){const parts=location.hash.slice(1).split('/'),c=courses[parts[0]]?parts[0]:'',items=records();activeCourse=c;document.title=(c||'Home')+' · Norwell';nav.innerHTML='<a href="#" class="'+(!c?'on':'')+'">'+icon('home')+' Home</a><small>COURSES</small>'+Object.keys(courses).map(k=>'<a href="#'+k+'" class="'+(c===k?'on':'')+'">'+badge(k,'mini')+k+'</a>').join('');
  crumb.innerHTML='<a href="#">Home</a>'+(c?'　/　<a href="#'+c+'">'+c+'</a>':'')+(parts[1]?'　/　Topics':'');
- const count=k=>items.filter(i=>i.course===k).length+(k==='ADA'?3:0)+(k==='AI'?2:0);
- if(!c){const recent=items.at(-1);const newest=recent?{href:'#'+recent.course+'/'+recent.id,title:esc(recent.title),course:recent.course,desc:'Your latest personal note'}:{href:'#ADA/np-completeness/Basics',title:'NP-Completeness',course:'ADA / SESSIONS 22–23',desc:'P vs NP, 3-SAT, classic problems & interactive reductions'};page.innerHTML='<h1>Study Notes</h1><p class="sub">Your personal learning workspace. Study fundamentals, examine diagrams, and try interactive examples.</p><section class="hero"><div class="intro"><span class="eyebrow">LATEST NOTE · '+newest.course+'</span><h2>'+newest.title+'</h2><p>'+newest.desc+'</p><a class="primary" href="'+newest.href+'">'+icon('book')+' Open lesson</a></div><div class="graphart">'+npTriangle(0,1)+'</div></section><div class="section"><h2>Courses</h2><span class="count">4 courses</span></div><div class="cards">'+Object.keys(courses).map(k=>'<a class="card" href="#'+k+'">'+badge(k)+'<div><span class="eyebrow">'+k+'</span><h3>'+courses[k][0]+'</h3><small>'+count(k)+' topics</small></div></a>').join('')+'</div><div class="section"><h2>Recently added</h2></div><a class="row" href="#ADA/np-completeness/Basics"><h3>NP-Completeness</h3><small>Sessions 22–23 · P vs NP, SAT, classic NP-complete problems</small></a><a class="row" href="#AI/fuzzy-inference/Overview"><h3>Fuzzy Logic &amp; Inference</h3><small>Session 16 · Mamdani, Sugeno, Tsukamoto</small></a><a class="row" href="#AI/fuzzy-set"><h3>Fuzzy Set &amp; Membership Functions</h3><small>Session 15 · Interactive membership chart</small></a>';return}
+ const count=k=>items.filter(i=>i.course===k).length+(k==='ADA'?4:0)+(k==='AI'?2:0);
+ if(!c){const recent=items.at(-1);const newest=recent?{href:'#'+recent.course+'/'+recent.id,title:esc(recent.title),course:recent.course,desc:'Your latest personal note'}:{href:'#ADA/approximation/Subset',title:'Approximation Algorithms',course:'ADA / SESSIONS 24–25',desc:'Explore Subset Sum, trimming and approximation ratios'};page.innerHTML='<h1>Study Notes</h1><p class="sub">Your personal learning workspace. Study fundamentals, examine diagrams, and try interactive examples.</p><section class="hero"><div class="intro"><span class="eyebrow">LATEST NOTE · '+newest.course+'</span><h2>'+newest.title+'</h2><p>'+newest.desc+'</p><a class="primary" href="'+newest.href+'">'+icon('book')+' Open lesson</a></div><div class="graphart">'+npTriangle(0,1)+'</div></section><div class="section"><h2>Courses</h2><span class="count">4 courses</span></div><div class="cards">'+Object.keys(courses).map(k=>'<a class="card" href="#'+k+'">'+badge(k)+'<div><span class="eyebrow">'+k+'</span><h3>'+courses[k][0]+'</h3><small>'+count(k)+' topics</small></div></a>').join('')+'</div><div class="section"><h2>Recently added</h2></div><a class="row" href="#ADA/approximation/Subset"><h3>Approximation Algorithms</h3><small>Sessions 24–25 · Subset Sum, FPTAS, Vertex Cover &amp; TSP</small></a><a class="row" href="#ADA/np-completeness/Basics"><h3>NP-Completeness</h3><small>Sessions 22–23 · P vs NP, SAT, classic NP-complete problems</small></a><a class="row" href="#AI/fuzzy-inference/Overview"><h3>Fuzzy Logic &amp; Inference</h3><small>Session 16 · Mamdani, Sugeno, Tsukamoto</small></a><a class="row" href="#AI/fuzzy-set"><h3>Fuzzy Set &amp; Membership Functions</h3><small>Session 15 · Interactive membership chart</small></a>';return}
  if(c==='ADA'&&parts[1]==='graph'){if(parts[2]==='Jadwal'){page.innerHTML='<div class="lesson"><span class="eyebrow">ADA · Sesi 19</span><h1>Graph Algorithms</h1>'+lessonMenu('Jadwal')+schedulingLesson()+'</div>';setupSchedule();return}if(!Object.hasOwn(lessons,parts[2])){page.innerHTML='<div class="lesson"><span class="eyebrow">ADA · Sesi 19</span><h1>Graph Algorithms</h1>'+lessonMenu('Dasar')+guideOverview()+'</div>';return}algo=parts[2];renderLesson();return}
+ if(c==='ADA'&&parts[1]==='approximation'){renderApprox(parts[2]);return}
  if(c==='ADA'&&parts[1]==='np-completeness'){renderNP(parts[2]);return}
  if(c==='ADA'&&parts[1]==='backtracking'){renderBacktracking(parts[2]);return}
  if(c==='AI'&&parts[1]==='fuzzy-set'){renderFuzzySet();return}
  if(c==='AI'&&parts[1]==='fuzzy-inference'){renderFuzzyInference(parts[2]);return}
  const item=items.find(i=>i.id===parts[1]&&i.course===c);
  if(item){page.innerHTML='<span class="eyebrow">'+c+'　/　Catatan pribadi</span><h1>'+esc(item.title)+'</h1><div class="panel note">'+esc(item.body)+'</div><button id="edit">Edit catatan</button>';document.querySelector('#edit').onclick=()=>openEditor(item);return}
- page.innerHTML='<div class="label">'+badge(c)+'<span class="eyebrow">'+c+'</span></div><h1>'+courses[c][0]+'</h1><div class="section"><h2>Topics</h2><button id="add">+ Add note</button></div>'+(c==='AI'?'<a class="row" href="#AI/fuzzy-inference/Overview"><h3>Fuzzy Logic &amp; Inference</h3><small>Session 16 · Mamdani, Takagi–Sugeno, Tsukamoto · interactive simulator</small></a><a class="row" href="#AI/fuzzy-set"><h3>Fuzzy Set &amp; Membership Functions</h3><small>Session 15 · Crisp sets, membership graphs, AND/OR/NOT</small></a>':'')+(c==='ADA'?'<a class="row" href="#ADA/np-completeness/Basics"><h3>NP-Completeness</h3><small>Sessions 22–23 · P vs NP, verification, SAT, classic problems &amp; reductions</small></a><a class="row" href="#ADA/graph"><h3>Graph Algorithms</h3><small>BFS, DFS, dan Topological Sort · 3 simulasi</small></a><a class="row" href="#ADA/backtracking"><h3>Backtracking</h3><small>Session 21 · N-Queens, Sudoku, Branch and Bound, AC-3 · 5 simulasi + kuis</small></a>':'')+items.filter(i=>i.course===c).map(i=>'<a class="row" href="#'+c+'/'+i.id+'"><h3>'+esc(i.title)+'</h3><small>Catatan pribadi</small></a>').join('')+(!count(c)?'<p class="panel muted">Belum ada topik. Tambahkan topik pertama untuk menyimpan materi kuliah ini.</p>':'');document.querySelector('#add').onclick=()=>openEditor()
+ page.innerHTML='<div class="label">'+badge(c)+'<span class="eyebrow">'+c+'</span></div><h1>'+courses[c][0]+'</h1><div class="section"><h2>Topics</h2><button id="add">+ Add note</button></div>'+(c==='AI'?'<a class="row" href="#AI/fuzzy-inference/Overview"><h3>Fuzzy Logic &amp; Inference</h3><small>Session 16 · Mamdani, Takagi–Sugeno, Tsukamoto · interactive simulator</small></a><a class="row" href="#AI/fuzzy-set"><h3>Fuzzy Set &amp; Membership Functions</h3><small>Session 15 · Crisp sets, membership graphs, AND/OR/NOT</small></a>':'')+(c==='ADA'?'<a class="row" href="#ADA/approximation/Subset"><h3>Approximation Algorithms</h3><small>Sessions 24–25 · Subset Sum, FPTAS, Vertex Cover &amp; TSP</small></a><a class="row" href="#ADA/np-completeness/Basics"><h3>NP-Completeness</h3><small>Sessions 22–23 · P vs NP, verification, SAT, classic problems &amp; reductions</small></a><a class="row" href="#ADA/graph"><h3>Graph Algorithms</h3><small>BFS, DFS, dan Topological Sort · 3 simulasi</small></a><a class="row" href="#ADA/backtracking"><h3>Backtracking</h3><small>Session 21 · N-Queens, Sudoku, Branch and Bound, AC-3 · 5 simulasi + kuis</small></a>':'')+items.filter(i=>i.course===c).map(i=>'<a class="row" href="#'+c+'/'+i.id+'"><h3>'+esc(i.title)+'</h3><small>Catatan pribadi</small></a>').join('')+(!count(c)?'<p class="panel muted">Belum ada topik. Tambahkan topik pertama untuk menyimpan materi kuliah ini.</p>':'');document.querySelector('#add').onclick=()=>openEditor()
 }
 function openEditor(item){form.reset();form.dataset.id=item?.id||'';editor.querySelector('h2').textContent=item?'Edit catatan':'Tambah topik';form.elements.title.value=item?.title||'';form.elements.body.value=item?.body||'';document.querySelector('#error').textContent='';editor.showModal()}
 form.onsubmit=e=>{e.preventDefault();const items=records(),id=form.dataset.id||'t'+Date.now(),entry={id,course:activeCourse,title:form.elements.title.value.trim(),body:form.elements.body.value.trim()};if(!entry.title||!entry.body){document.querySelector('#error').textContent='Isi judul dan catatan lebih dulu.';return}const i=items.findIndex(r=>r.id===id);if(i<0)items.push(entry);else items[i]=entry;try{localStorage.setItem(key,JSON.stringify(items))}catch{document.querySelector('#error').textContent='Browser gagal menyimpan catatan.';return}editor.close();location.hash=activeCourse+'/'+id;navigate()};

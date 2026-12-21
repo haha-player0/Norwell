@@ -56,3 +56,35 @@ test('Home and both NP-Completeness sessions', () => {
     assert.ok(page.innerHTML.includes('class="btn sel" href="' + location.hash + '"'), tab)
   }
 })
+
+test('Approximation lessons and interactive Subset Sum', () => {
+  const {run, page, location} = app()
+  assert.match(page.innerHTML, /#ADA\/approximation\/Subset/)
+  location.hash = '#ADA'
+  run('navigate()')
+  assert.match(page.innerHTML, /Approximation Algorithms/)
+  for (const key of run('Object.keys(approxTabs)')) {
+    location.hash = '#ADA/approximation/'+key
+    run('navigate()')
+    assert.ok(page.innerHTML.includes('class="btn sel" href="'+location.hash+'"'))
+  }
+  location.hash = '#ADA/approximation/Subset'
+  run('navigate()')
+  const click = id => run('document.getElementById("sum'+id+'").onclick()')
+  const view = () => run('document.getElementById("sumView").innerHTML')
+  for (let i=0;i<3;i++) click('Next')
+  assert.match(view(), /98.37%/)
+  assert.match(view(), /404 &gt; 308/)
+  click('Prev')
+  assert.match(view(), /206 ≤ 201/)
+  run('document.getElementById("sumE").value="0"; document.getElementById("sumE").oninput()')
+  assert.match(view(), /100.00%/)
+  click('Small')
+  click('Next')
+  click('Next')
+  assert.match(view(), /STEP 3 \/ 3/)
+  click('Large')
+  assert.match(view(), /STEP 1 \/ 4/)
+  assert.equal(run('JSON.stringify(sumSteps([104,102,201,101],308,0.4).map(s=>s.kept))'),
+    '[[0,104],[0,102,206],[0,102,201,303],[0,101,201,302]]')
+})
