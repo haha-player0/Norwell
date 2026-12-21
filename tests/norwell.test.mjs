@@ -59,7 +59,7 @@ test('Home and both NP-Completeness sessions', () => {
 
 test('Approximation lessons and interactive Subset Sum', () => {
   const {run, page, location} = app()
-  assert.match(page.innerHTML, /#ADA\/approximation\/Subset/)
+  assert.match(page.innerHTML, /#ADA\/approximation\/Intro/)
   location.hash = '#ADA'
   run('navigate()')
   assert.match(page.innerHTML, /Approximation Algorithms/)
@@ -87,4 +87,29 @@ test('Approximation lessons and interactive Subset Sum', () => {
   assert.match(view(), /STEP 1 \/ 4/)
   assert.equal(run('JSON.stringify(sumSteps([104,102,201,101],308,0.4).map(s=>s.kept))'),
     '[[0,104],[0,102,206],[0,102,201,303],[0,101,201,302]]')
+})
+
+test('Start at foundations and step through both graph examples', () => {
+  const {run,page,location}=app()
+  location.hash='#ADA/approximation'
+  run('navigate()')
+  assert.match(page.innerHTML,/Apa itu approximation/)
+  assert.equal(run('Object.keys(approxTabs).length'),10)
+  const click = id => run('document.getElementById("al'+id+'").onclick()')
+  const view = () => run('document.getElementById("alFrame").innerHTML')
+  for(const [tab,expected] of [
+    ['Graph',['8 / 8','4 / 8','1 / 8','0 / 8','{b, d, e}']],
+    ['Tour',['Complete graph','3 + 3 = 8','3 + 3 = 16','Hemat 3','OPT = 13']]
+  ]) {
+    location.hash='#ADA/approximation/'+tab
+    run('navigate()')
+    for (const item of expected) {
+      assert.ok(view().includes(item),item)
+      click('Next')
+    }
+    click('Back')
+    assert.ok(view().includes(expected[3]))
+    click('Reset')
+    assert.ok(view().includes(expected[0]))
+  }
 })

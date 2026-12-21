@@ -19,7 +19,7 @@ Siapa pun dapat melihat dan mengunduh Norwell. Hanya pemilik akun [@haha-player0
 | Algorithm Design and Analysis | Graph, penjadwalan, backtracking, NP-Completeness, Approximation Algorithms |
 | Artificial Intelligence | Fuzzy set, fungsi keanggotaan, inferensi Mamdani, Sugeno, dan Tsukamoto |
 
-Untuk sesi 24–25, pilih **ADA → Approximation Algorithms**. Geser ε untuk membandingkan hasil exact dan trimming.
+Untuk sesi 24–25, pilih **ADA → Approximation Algorithms**. Mulai dari Start here, lanjutkan ke rasio, simulasi Vertex Cover dan Metric TSP, lalu bandingkan Subset Sum exact dengan trimming menggunakan slider ε.
 
 Untuk sesi 22–23, pilih **ADA → NP-Completeness**. Mulai dari P dan NP, coba verifikasi pewarnaan graf, lalu pelajari reduksi, SAT, dan soal klasik.
 
